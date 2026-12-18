@@ -14,7 +14,7 @@ Prototipo web que recomienda motocicletas según el presupuesto y el estilo que 
 
 ## De qué trata
 
-El borrador del documento (mayo de 2024) parte de que muchas personas en Colombia compran una motocicleta que no se ajusta a sus necesidades, en un mercado con gran variedad de marcas y modelos.
+El documento del trabajo (julio de 2024) parte de que muchas personas en Colombia compran una motocicleta que no se ajusta a sus necesidades, en un mercado con gran variedad de marcas y modelos.
 
 Su objetivo general es "desarrollar un prototipo de un sistema de recomendación para la compra de motocicletas de acuerdo con las necesidades del usuario". El trabajo reunió un catálogo de motocicletas, estudió con una encuesta qué valoran los compradores y construyó la aplicación de este repositorio.
 
@@ -70,9 +70,11 @@ bun run dev
 
 La conexión con Supabase se define en `frontend/src/main.tsx`.
 
+El documento registra una versión publicada en <https://wheelwise.relicware.co/>. Su vigencia está sin confirmar.
+
 ## Resultados
 
-El borrador del documento reporta pruebas de usabilidad con 51 usuarios familiarizados con las motocicletas. Estas son las respuestas en los niveles 4 y 5 de una escala de 5:
+El documento del trabajo (julio de 2024, capítulo 7) reporta pruebas de usabilidad con 51 usuarios familiarizados con las motocicletas. Estas son las respuestas en los niveles 4 y 5 de una escala de 5:
 
 | Aspecto | Respuestas 4 y 5 |
 |---|---|
@@ -80,15 +82,22 @@ El borrador del documento reporta pruebas de usabilidad con 51 usuarios familiar
 | Información del asistente | 92,1 % |
 | Satisfacción general | 92,2 % |
 
-Sobre la relevancia de las recomendaciones, el borrador da una valoración "de más del 49 %" entre dos preguntas.
+Sobre la relevancia de las recomendaciones, el documento da una valoración "de más del 49 %" entre dos preguntas.
+
+También reporta dos pruebas de carga hechas con Loadster, ambas sin errores:
+
+| Prueba | Usuarios concurrentes | Solicitudes | Respuesta promedio | Percentil 90 |
+|---|---|---|---|---|
+| Aplicación web, durante 5 minutos | 39 | 35.548 | 0,396 s | 0,628 s |
+| API de recomendación | 60 | 14.459 | 0,040 s | 0,060 s |
 
 ## Limitaciones
 
-- El borrador describe un motor de reglas de asociación. En este código la recomendación es un filtro por estilo y rango de precio.
+- El documento describe un motor de reglas de asociación. En este código la recomendación es un filtro por estilo y rango de precio.
 - Las instrucciones que limitan al asistente a hablar de motocicletas están escritas en el servidor, pero el código no las envía al modelo.
 - El cliente llama a `localhost:3000`, una dirección fija que hay que cambiar para publicarlo.
 - Las recomendaciones del servidor se pierden al reiniciarlo.
-- No hay pruebas automatizadas.
+- El repositorio no incluye pruebas automatizadas ni los archivos de las pruebas de carga.
 
 ## Licencia
 
